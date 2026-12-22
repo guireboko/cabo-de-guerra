@@ -1,0 +1,40 @@
+{
+  "name": "cabo-de-guerra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A playground that shows what PostgreSQL does when two or three transactions run at the same time.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guireboko/cabo-de-guerra.git"
+  },
+  "homepage": "https://guireboko.github.io/cabo-de-guerra/",
+  "bugs": "https://github.com/guireboko/cabo-de-guerra/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "conformance": "vitest run --config vitest.conformance.config.ts",
+    "conformance:local": "node scripts/conformance-local.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "18.7.0-beta.19",
+    "pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

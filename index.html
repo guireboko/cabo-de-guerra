@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cabo de guerra: watch PostgreSQL transactions pull on the same rows</title>
+    <meta name="description" content="A playground for PostgreSQL isolation levels: row versions, snapshots, locks, deadlocks and serialization errors, step by step." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Before first paint, so the page never flashes in the wrong theme.
+      try {
+        const theme = localStorage.getItem('cabo-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>This playground runs entirely in your browser and needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
