@@ -10,7 +10,7 @@ npm test                    # engine, SQL subset, links and texts
 npm run conformance:local   # compares the engine with a real PostgreSQL
 ```
 
-`conformance:local` starts a throwaway server from the `embedded-postgres` package in a temporary folder. To use your own server instead, set `CABO_PG_URL` and run `npm run conformance`. Use an empty database: the test drops and creates tables, and it needs superuser rights to shorten `deadlock_timeout` and read raw pages. Run nothing else on that server meanwhile, because other transactions change the xids being compared.
+`conformance:local` starts a throwaway server from the `embedded-postgres` package in a temporary folder. To use your own server instead, set `CABO_PG_URL` and run `npm run conformance`. Use an empty database: the test drops and creates tables, and it needs superuser rights to shorten `deadlock_timeout` and read raw pages. Turn `autovacuum` off and run nothing else on that server meanwhile, because other transactions change the xids being compared.
 
 | Variable | Meaning | Default |
 | --- | --- | --- |

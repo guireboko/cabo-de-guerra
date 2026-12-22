@@ -60,5 +60,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Autovacuum uses up transaction ids, and the test compares them.
+      - name: Turn autovacuum off
+        run: |
+          docker exec "${{ job.services.postgres.id }}" psql -U postgres -v ON_ERROR_STOP=1 -c "ALTER SYSTEM SET autovacuum = off" -c "SELECT pg_reload_conf()"
+          sleep 1
+          test "$(docker exec "${{ job.services.postgres.id }}" psql -U postgres -Atc "SHOW autovacuum")" = off
       - run: npm ci
       - run: npm run conformance
