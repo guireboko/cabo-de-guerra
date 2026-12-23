@@ -1,6 +1,6 @@
 {
   "name": "cabo-de-guerra",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A playground that shows what PostgreSQL does when two or three transactions run at the same time.",
   "license": "MIT",

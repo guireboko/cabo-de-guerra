@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The explanation of a duplicate id inserted by the same open transaction no longer says that the other row was committed.
+
 ## 0.1.0
 
 First version.
