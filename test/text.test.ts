@@ -44,4 +44,15 @@ describe.each(['en', 'pt'] satisfies Lang[])('text in %s', (lang) => {
       expect(seen, kind).toContain(kind);
     }
   });
+
+  it('does not call a duplicate committed when the same transaction inserted it', () => {
+    const trace = run({
+      table: { name: 't', cols: ['id', 'v'], rows: [] },
+      levels: ['rc', 'rc'],
+      steps: ['BEGIN', 'INSERT INTO t VALUES (7, 1)', 'INSERT INTO t VALUES (7, 2)'].map((sql) => ({ lane: 0, sql })),
+    });
+    const error = trace.frames.at(-1)?.outcomes[0]?.error;
+    expect(error?.kind).toBe('unique');
+    expect(error && t.error(error)).toMatch(/this same transaction|esta mesma transação/);
+  });
 });

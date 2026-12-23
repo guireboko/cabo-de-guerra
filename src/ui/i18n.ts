@@ -255,7 +255,7 @@ const en: Strings = {
       case 'rw-dependency':
         return 'Reads and writes of overlapping transactions formed a pattern that might not match any serial order. PostgreSQL cancels one of them, even when the pattern turns out harmless. Run the whole transaction again.';
       case 'unique':
-        return 'Another row with this id is committed, so the primary key rejects the insert.';
+        return 'A row with this id already exists, committed or added by this same transaction, so the primary key rejects the insert.';
       case 'deadlock':
         return 'Waiting here would close a circle of transactions waiting for each other. PostgreSQL breaks it by cancelling the session whose check finds the circle, here the last one to start waiting.';
       case 'lock-not-available':
@@ -503,7 +503,7 @@ const pt: Strings = {
       case 'rw-dependency':
         return 'Leituras e escritas de transações simultâneas formaram um padrão que pode não caber em nenhuma ordem serial. O PostgreSQL cancela uma delas, mesmo quando o padrão era inofensivo. Rode a transação inteira de novo.';
       case 'unique':
-        return 'Já existe uma linha confirmada com este id, então a chave primária recusa o insert.';
+        return 'Já existe uma linha com este id, confirmada ou criada por esta mesma transação, então a chave primária recusa o insert.';
       case 'deadlock':
         return 'Esperar aqui fecharia um círculo de transações esperando umas pelas outras. O PostgreSQL quebra o círculo cancelando a sessão cuja checagem o encontra, aqui a última que começou a esperar.';
       case 'lock-not-available':
